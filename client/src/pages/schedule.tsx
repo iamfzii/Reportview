@@ -95,6 +95,9 @@ export default function SchedulePage() {
       apiRequest(`/api/schedules/${id}`, 'PATCH', data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/schedules'] });
+      setIsCreateDialogOpen(false);
+      setEditingSchedule(null);
+      setRecipients([{ email: "", name: "" }]);
       toast({ title: "Schedule updated successfully" });
     },
     onError: () => {
@@ -125,13 +128,23 @@ export default function SchedulePage() {
   });
 
   const handleCreateSchedule = (data: ScheduleFormData) => {
+    console.log("Form submitted with data:", data);
     const scheduleData: InsertSchedule = {
       ...data,
       userId: CURRENT_USER_ID,
       templateId: data.templateId === "none" ? undefined : data.templateId,
       recipients: data.recipients.filter(r => r.email),
     };
-    createScheduleMutation.mutate(scheduleData);
+    console.log("Processed schedule data:", scheduleData);
+    
+    if (editingSchedule) {
+      updateScheduleMutation.mutate({
+        id: editingSchedule.id,
+        ...scheduleData,
+      });
+    } else {
+      createScheduleMutation.mutate(scheduleData);
+    }
   };
 
   const handleEditSchedule = (schedule: Schedule) => {
@@ -361,10 +374,10 @@ export default function SchedulePage() {
                       </Button>
                       <Button 
                         type="submit" 
-                        disabled={createScheduleMutation.isPending}
+                        disabled={createScheduleMutation.isPending || updateScheduleMutation.isPending}
                         className="bg-primary-500 hover:bg-primary-600"
                       >
-                        {createScheduleMutation.isPending ? (
+                        {(createScheduleMutation.isPending || updateScheduleMutation.isPending) ? (
                           <>
                             <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
                             {editingSchedule ? "Updating..." : "Creating..."}
