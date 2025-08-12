@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import Sidebar from "@/components/sidebar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -84,25 +85,21 @@ export default function Settings() {
   });
 
   // Update forms when user data loads
-  if (user && !userLoading) {
-    if (profileForm.getValues().name !== user.name) {
+  useEffect(() => {
+    if (user && !userLoading) {
       profileForm.reset({
-        name: user.name,
-        email: user.email,
-        username: user.username,
+        name: user.name || "",
+        email: user.email || "",
+        username: user.username || "",
       });
-    }
 
-    if (notificationForm.getValues().emailReports !== (user.preferences?.emailReports ?? true)) {
       notificationForm.reset({
         emailReports: user.preferences?.emailReports ?? true,
         emailFailures: user.preferences?.emailFailures ?? true,
         emailWeeklySummary: user.preferences?.emailWeeklySummary ?? false,
         pushNotifications: user.preferences?.pushNotifications ?? true,
       });
-    }
 
-    if (preferencesForm.getValues().preferredEmailTime !== (user.preferences?.preferredEmailTime || "09:00")) {
       preferencesForm.reset({
         preferredEmailTime: user.preferences?.preferredEmailTime || "09:00",
         timezone: user.preferences?.timezone || "UTC",
@@ -110,14 +107,13 @@ export default function Settings() {
         defaultTemplate: user.preferences?.defaultTemplate || "",
       });
     }
-  }
+  }, [user, userLoading, profileForm, notificationForm, preferencesForm]);
 
   const updatePreferencesMutation = useMutation({
     mutationFn: async (preferences: any) => {
-      const response = await apiRequest('PATCH', `/api/users/${CURRENT_USER_ID}/preferences`, {
+      return apiRequest(`/api/users/${CURRENT_USER_ID}/preferences`, 'PATCH', {
         preferences,
       });
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/user'] });
