@@ -73,6 +73,17 @@
   --red-700: hsl(0 74% 42%);
 }
 
+/* Prevent double scroll bars */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
 .dark {
   --background: hsl(0 0% 0%);
   --foreground: hsl(200 7% 91%);
