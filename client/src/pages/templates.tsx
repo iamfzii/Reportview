@@ -176,10 +176,19 @@ export default function Templates() {
               <h1 className="text-2xl font-bold text-gray-900">Report Templates</h1>
               <p className="text-gray-600">Create and manage templates for your automated reports.</p>
             </div>
-            <Button onClick={handleNewTemplate} className="bg-primary-500 hover:bg-primary-600">
-              <Plus className="h-4 w-4 mr-2" />
-              New Template
-            </Button>
+            <div className="flex items-center space-x-4">
+              <Button onClick={handleNewTemplate} className="bg-primary-500 hover:bg-primary-600">
+                <Plus className="h-4 w-4 mr-2" />
+                New Template
+              </Button>
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                <div>
+                  <p className="text-sm font-medium text-gray-900">Demo User</p>
+                  <p className="text-xs text-gray-500">Report Manager</p>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 

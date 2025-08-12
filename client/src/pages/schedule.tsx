@@ -208,16 +208,17 @@ export default function SchedulePage() {
               <h1 className="text-2xl font-bold text-gray-900">Schedule</h1>
               <p className="text-gray-600">Manage automated report delivery schedules</p>
             </div>
-            <Dialog open={isCreateDialogOpen} onOpenChange={(open) => {
-              setIsCreateDialogOpen(open);
-              if (!open) resetForm();
-            }}>
-              <DialogTrigger asChild>
-                <Button className="bg-primary-500 hover:bg-primary-600 text-white">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Create Schedule
-                </Button>
-              </DialogTrigger>
+            <div className="flex items-center space-x-4">
+              <Dialog open={isCreateDialogOpen} onOpenChange={(open) => {
+                setIsCreateDialogOpen(open);
+                if (!open) resetForm();
+              }}>
+                <DialogTrigger asChild>
+                  <Button className="bg-primary-500 hover:bg-primary-600 text-white">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Schedule
+                  </Button>
+                </DialogTrigger>
               <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>
@@ -390,7 +391,15 @@ export default function SchedulePage() {
                   </form>
                 </Form>
               </DialogContent>
-            </Dialog>
+              </Dialog>
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                <div>
+                  <p className="text-sm font-medium text-gray-900">Demo User</p>
+                  <p className="text-xs text-gray-500">Report Manager</p>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 

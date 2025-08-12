@@ -107,16 +107,25 @@ export default function Analytics() {
               <h1 className="text-2xl font-bold text-gray-900">Analytics</h1>
               <p className="text-gray-600">Track your report performance and user engagement.</p>
             </div>
-            <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="7">Last 7 days</SelectItem>
-                <SelectItem value="30">Last 30 days</SelectItem>
-                <SelectItem value="90">Last 90 days</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex items-center space-x-4">
+              <Select value={timeRange} onValueChange={setTimeRange}>
+                <SelectTrigger className="w-40">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="7">Last 7 days</SelectItem>
+                  <SelectItem value="30">Last 30 days</SelectItem>
+                  <SelectItem value="90">Last 90 days</SelectItem>
+                </SelectContent>
+              </Select>
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+                <div>
+                  <p className="text-sm font-medium text-gray-900">Demo User</p>
+                  <p className="text-xs text-gray-500">Report Manager</p>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 

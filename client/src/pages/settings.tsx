@@ -159,9 +159,18 @@ export default function Settings() {
       
       <div className="flex-1 overflow-auto">
         <header className="bg-white border-b border-gray-200 px-6 py-4">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-            <p className="text-gray-600">Manage your account preferences and notification settings.</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
+              <p className="text-gray-600">Manage your account preferences and notification settings.</p>
+            </div>
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
+              <div>
+                <p className="text-sm font-medium text-gray-900">Demo User</p>
+                <p className="text-xs text-gray-500">Report Manager</p>
+              </div>
+            </div>
           </div>
         </header>
 
