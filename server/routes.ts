@@ -18,8 +18,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!user) {
         // Create default user if doesn't exist
         const defaultUser = {
+          id: req.params.id,
           username: "demo_user",
-          email: "demo@example.com",
+          email: "demo@example.com", 
           name: "Demo User",
           password: "demo_password",
           preferences: {
@@ -37,7 +38,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(user);
     } catch (error) {
-      res.status(500).json({ message: "Failed to get user" });
+      console.error("User creation/fetch error:", error);
+      res.status(500).json({ message: "Failed to get user", error: error instanceof Error ? error.message : error });
     }
   });
 
@@ -207,11 +209,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/reports/generate", async (req, res) => {
     try {
+      console.log("Generate report request:", req.body);
       const { userId, templateId, title } = req.body;
       const report = await reportsService.generateReport(userId, templateId, title);
       res.json(report);
     } catch (error) {
-      res.status(500).json({ message: "Failed to generate report" });
+      console.error("Report generation error:", error);
+      console.error("Error stack:", error instanceof Error ? error.stack : error);
+      res.status(500).json({ message: "Failed to generate report", error: error instanceof Error ? error.message : error });
     }
   });
 
@@ -236,11 +241,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/schedules", async (req, res) => {
     try {
+      console.log("Schedule request body:", req.body);
       const scheduleData = insertScheduleSchema.parse(req.body);
+      console.log("Parsed schedule data:", scheduleData);
       const schedule = await storage.createSchedule(scheduleData);
       res.status(201).json(schedule);
     } catch (error) {
-      res.status(400).json({ message: "Invalid schedule data" });
+      console.error("Schedule creation error:", error);
+      if (error instanceof Error && error.message.includes('zod')) {
+        console.error("Zod validation error details:", JSON.stringify(error, null, 2));
+      }
+      res.status(400).json({ message: "Invalid schedule data", error: error instanceof Error ? error.message : error });
     }
   });
 
