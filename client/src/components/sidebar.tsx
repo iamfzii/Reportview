@@ -60,8 +60,8 @@ export default function Sidebar({ currentPath }: SidebarProps) {
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
           <div className="flex-1">
-            <p className="text-sm font-medium text-gray-900">Sarah Chen</p>
-            <p className="text-xs text-gray-500">Newsletter Publisher</p>
+            <p className="text-sm font-medium text-gray-900">Demo User</p>
+            <p className="text-xs text-gray-500">Report Manager</p>
           </div>
         </div>
       </div>
