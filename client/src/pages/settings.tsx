@@ -452,7 +452,7 @@ export default function Settings() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="">No default</SelectItem>
+                              <SelectItem value="none">No default</SelectItem>
                               {Array.isArray(templates) && templates.map((template: any) => (
                                 <SelectItem key={template.id} value={template.id}>
                                   {template.name}

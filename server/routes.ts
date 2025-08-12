@@ -14,9 +14,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // User routes
   app.get("/api/user/:id", async (req, res) => {
     try {
-      const user = await storage.getUser(req.params.id);
+      let user = await storage.getUser(req.params.id);
       if (!user) {
-        return res.status(404).json({ message: "User not found" });
+        // Create default user if doesn't exist
+        const defaultUser = {
+          username: "demo_user",
+          email: "demo@example.com",
+          name: "Demo User",
+          password: "demo_password",
+          preferences: {
+            emailReports: true,
+            emailFailures: true,
+            emailWeeklySummary: false,
+            pushNotifications: true,
+            preferredEmailTime: "09:00",
+            timezone: "UTC",
+            reportFormat: "html",
+            defaultTemplate: "none"
+          }
+        };
+        user = await storage.createUser(defaultUser);
       }
       res.json(user);
     } catch (error) {
