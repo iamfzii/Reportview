@@ -117,7 +117,7 @@ export default function SchedulePage() {
     resolver: zodResolver(scheduleSchema),
     defaultValues: {
       name: "",
-      templateId: "",
+      templateId: "none",
       cronExpression: "",
       recipients: [{ email: "", name: "" }],
       isActive: true,
@@ -128,6 +128,7 @@ export default function SchedulePage() {
     const scheduleData: InsertSchedule = {
       ...data,
       userId: CURRENT_USER_ID,
+      templateId: data.templateId === "none" ? undefined : data.templateId,
       recipients: data.recipients.filter(r => r.email),
     };
     createScheduleMutation.mutate(scheduleData);
@@ -140,7 +141,7 @@ export default function SchedulePage() {
     setRecipients(scheduleRecipients.length > 0 ? scheduleRecipients : [{ email: "", name: "" }]);
     form.reset({
       name: schedule.name,
-      templateId: schedule.templateId || "",
+      templateId: schedule.templateId || "none",
       cronExpression: schedule.cronExpression,
       recipients: scheduleRecipients,
       isActive: schedule.isActive ?? true,
@@ -171,7 +172,13 @@ export default function SchedulePage() {
   };
 
   const resetForm = () => {
-    form.reset();
+    form.reset({
+      name: "",
+      templateId: "none",
+      cronExpression: "",
+      recipients: [{ email: "", name: "" }],
+      isActive: true,
+    });
     setEditingSchedule(null);
     setRecipients([{ email: "", name: "" }]);
   };
@@ -236,7 +243,7 @@ export default function SchedulePage() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="">No template (create on-demand)</SelectItem>
+                              <SelectItem value="none">No template (create on-demand)</SelectItem>
                               {templates.map((template) => (
                                 <SelectItem key={template.id} value={template.id}>
                                   {template.name}
