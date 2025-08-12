@@ -8,9 +8,9 @@ import RecentReports from "@/components/recent-reports";
 import AnalyticsChart from "@/components/analytics-chart";
 import TemplateManager from "@/components/template-manager";
 import AIInsights from "@/components/ai-insights";
+import NotificationsDropdown from "@/components/notifications-dropdown";
 import { Button } from "@/components/ui/button";
-import { Plus, Bell } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Plus } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Mock user ID - in production this would come from auth
@@ -131,15 +131,7 @@ export default function Dashboard() {
                   </>
                 )}
               </Button>
-              <div className="relative cursor-pointer">
-                <Bell className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                <Badge 
-                  variant="destructive" 
-                  className="absolute -top-2 -right-2 h-5 w-5 p-0 text-xs flex items-center justify-center"
-                >
-                  3
-                </Badge>
-              </div>
+              <NotificationsDropdown />
             </div>
           </div>
         </header>

@@ -9,6 +9,7 @@ import Integrations from "@/pages/integrations";
 import Templates from "@/pages/templates";
 import Analytics from "@/pages/analytics";
 import Settings from "@/pages/settings";
+import Schedule from "@/pages/schedule";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/integrations" component={Integrations} />
       <Route path="/templates" component={Templates} />
+      <Route path="/schedule" component={Schedule} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
